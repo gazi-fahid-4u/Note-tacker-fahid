@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes - Premium Note Tracker</title>
+    
+    <!-- Google Fonts: Inter & Noto Sans Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Sticky Navigation Bar -->
+        <nav class="nav-bar">
+            <div class="nav-content">
+                <div class="nav-left">
+                    <i data-lucide="notebook-pen" class="nav-icon"></i>
+                    <h1 class="nav-title">Notes</h1>
+                </div>
+                <div class="nav-right">
+                    <button class="icon-btn" id="importBtn" title="Import Notes">
+                        <i data-lucide="upload"></i>
+                    </button>
+                    <button class="icon-btn" id="exportBtn" title="Export Notes">
+                        <i data-lucide="download"></i>
+                    </button>
+                    <button class="icon-btn" id="themeToggle" title="Toggle Theme">
+                        <i data-lucide="sun" class="theme-icon-light"></i>
+                        <i data-lucide="moon" class="theme-icon-dark"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Search & Filter Section -->
+            <section class="search-filter-section">
+                <div class="search-container">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search notes...">
+                    <button class="clear-search-btn" id="clearSearch">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+                <div class="filter-container">
+                    <select id="filterSubject" class="filter-select">
+                        <option value="all">All Subjects</option>
+                        <option value="work">Work</option>
+                        <option value="personal">Personal</option>
+                        <option value="ideas">Ideas</option>
+                        <option value="study">Study</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="health">Health</option>
+                        <option value="finance">Finance</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="filter-icon"></i>
+                </div>
+            </section>
+
+            <!-- Notes Grid -->
+            <section class="notes-section">
+                <div class="notes-header">
+                    <h2 class="section-title">My Notes</h2>
+                    <span class="notes-count" id="notesCount">0 notes</span>
+                </div>
+                <div class="notes-grid" id="notesGrid">
+                    <!-- Notes will be rendered here -->
+                </div>
+                
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-illustration">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                    <h3>No Notes Yet</h3>
+                    <p>Tap the + button to create your first note</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Floating Add Button -->
+        <button class="fab-btn" id="addNoteBtn">
+            <i data-lucide="plus"></i>
+        </button>
+    </div>
+
+    <!-- Add/Edit Note Modal -->
+    <div class="modal-overlay" id="noteModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">New Note</h2>
+                <button class="modal-close-btn" id="closeModal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form class="note-form" id="noteForm">
+                <input type="hidden" id="noteId">
+                
+                <div class="form-group">
+                    <label for="noteTitle" class="form-label">Title</label>
+                    <input type="text" id="noteTitle" class="form-input" placeholder="Enter note title..." required maxlength="100">
+                    <span class="char-counter"><span id="titleCharCount">0</span>/100</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="noteSubject" class="form-label">Subject</label>
+                    <div class="select-wrapper">
+                        <select id="noteSubject" class="form-select" required>
+                            <option value="">Select subject...</option>
+                            <option value="work">Work</option>
+                            <option value="personal">Personal</option>
+                            <option value="ideas">Ideas</option>
+                            <option value="study">Study</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="health">Health</option>
+                            <option value="finance">Finance</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="select-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="noteDescription" class="form-label">Description</label>
+                    <textarea id="noteDescription" class="form-textarea" placeholder="Write your note here..." required maxlength="2000"></textarea>
+                    <span class="char-counter"><span id="descCharCount">0</span>/2000</span>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveBtn">
+                        <i data-lucide="check"></i>
+                        <span>Save Note</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-container modal-small">
+            <div class="delete-modal-content">
+                <div class="delete-icon-wrapper">
+                    <i data-lucide="trash-2"></i>
+                </div>
+                <h3>Delete Note?</h3>
+                <p>This action cannot be undone. The note will be permanently deleted.</p>
+                <div class="delete-actions">
+                    <button class="btn btn-secondary" id="cancelDelete">Cancel</button>
+                    <button class="btn btn-danger" id="confirmDelete">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i data-lucide="check-circle" class="toast-icon"></i>
+        <span class="toast-message" id="toastMessage">Note saved successfully!</span>
+    </div>
+
+    <!-- Hidden File Input for Import -->
+    <input type="file" id="fileInput" accept=".json" style="display: none;">
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
